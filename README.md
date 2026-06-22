@@ -36,11 +36,19 @@
 
 # 2. 编译方法
 
-在项目根目录yolo_detect执行：
+在项目根目录 `yolo_detect` 下进入 `build/` 目录，再执行：
 
 ```bash
+cd build
 cmake .. -DTRT_PATH=/usr/lib/aarch64-linux-gnu
 cmake --build . --config Release -j$(nproc)
+```
+
+如果本地还没有 `build/` 目录，可以先执行：
+
+```bash
+mkdir -p build
+cd build
 ```
 
 编译完成后，可执行文件会生成在：
