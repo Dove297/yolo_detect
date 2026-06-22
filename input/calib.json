@@ -1,0 +1,53 @@
+{
+  "camera": {
+    "camera_model": "plumb_bob",
+    "distortion_coeffs": [
+      0.08675,
+      -0.159173,
+      0.00111046,
+      0.00103618,
+      0.0839402
+    ],
+    "intrinsics": [
+      1090.94,
+      1086.98,
+      788.3,
+      603.17
+    ]
+  },
+  "meta": {
+    "bag_names": [
+      "data_bag1",
+      "data_bag2",
+      "data_bag3",
+      "data_bag4",
+      "data_bag5",
+      "data_bag6"
+    ],
+    "camera_info_topic": "/camera_info",
+    "data_path": "test_data",
+    "image_topic": "/camera/image",
+    "intensity_channel": "intensity",
+    "points_topic": "/livox/lidar"
+  },
+  "results": {
+    "T_lidar_camera": [
+      -0.4941249124826834,
+      -0.1176161728992852,
+      -0.2543454050297133,
+      -0.7036018605657597,
+      0.7092949312256382,
+      -0.007606263632998352,
+      0.042276081885199754
+    ],
+    "init_T_lidar_camera": [
+      -0.6999748349189758,
+      -0.19488045573234558,
+      -0.40460216999053955,
+      -0.7007458274579471,
+      0.7120489602950206,
+      -0.011605776820244518,
+      0.042507490811262996
+    ]
+  }
+}
