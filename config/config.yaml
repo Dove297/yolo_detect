@@ -1,5 +1,5 @@
 show_image: false
-video_source: "udpsrc port=5001 timeout=10000000000 caps=application/x-rtp,media=video,encoding-name=H264,payload=96 ! \
+video_source: "udpsrc port=5002 timeout=10000000000 caps=application/x-rtp,media=video,encoding-name=H264,payload=96 ! \
   rtph264depay ! h264parse ! nvv4l2decoder enable-max-performance=1 drop-frame-interval=2 ! \
   queue max-size-buffers=3 max-size-bytes=0 max-size-time=0 leaky=downstream ! \
   nvvidconv ! video/x-raw,format=BGRx,width=640,height=416 ! \
@@ -15,6 +15,6 @@ video_sink: "appsrc is-live=true do-timestamp=true block=false format=time min-l
   nvvidconv ! video/x-raw(memory:NVMM),format=NV12,width=640,height=416,framerate=15/1 ! \
   nvv4l2h264enc iframeinterval=30 idrinterval=30 bitrate=2000000 insert-sps-pps=true ! \
   h264parse config-interval=0 ! rtph264pay config-interval=0 pt=96 ! \
-  udpsink host=192.168.144.100 port=5000 sync=true async=true"
+  udpsink host=192.168.1.123 port=7003 sync=true async=true"
 
   # sync=true async=true必须这样，才能让帧率均匀
