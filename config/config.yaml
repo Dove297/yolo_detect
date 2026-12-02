@@ -14,7 +14,10 @@ video_sink: "appsrc is-live=true do-timestamp=true block=false format=time min-l
   videoconvert ! video/x-raw,format=BGRx,width=640,height=416,framerate=15/1 ! \
   nvvidconv ! video/x-raw(memory:NVMM),format=NV12,width=640,height=416,framerate=15/1 ! \
   nvv4l2h264enc iframeinterval=30 idrinterval=30 bitrate=2000000 insert-sps-pps=true ! \
-  h264parse config-interval=0 ! rtph264pay config-interval=0 pt=96 ! \
-  udpsink host=192.168.1.123 port=7003 sync=true async=true"
+  h264parse config-interval=1 ! rtph264pay config-interval=1 pt=96 mtu=1400 ! tee name=yolo_rtp \
+  yolo_rtp. ! queue max-size-buffers=4 max-size-bytes=0 max-size-time=0 leaky=downstream ! \
+  udpsink host=192.168.1.123 port=7003 sync=true async=true \
+  yolo_rtp. ! queue max-size-buffers=4 max-size-bytes=0 max-size-time=0 leaky=downstream ! \
+  udpsink host=127.0.0.1 port=5003 sync=false async=false"
 
   # sync=true async=true必须这样，才能让帧率均匀
